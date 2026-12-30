@@ -15,7 +15,7 @@
   .op .ed{left:calc(2*var(--e) - 100vw)}
   .o1 .ed-signature{--e:64vw;height:min(80%,51vw)}
   .o1 .ed-casa-paulsen{--e:64.5vw;width:min(50vw,112vh)}
-  .o1 .ed-torre-brio{--e:64vw;height:min(72%,50vw)}
+  .o1 .ed-torre-brio{--e:65vw;height:min(74%,46vw)}
 }
 @media(min-width:900px) and (max-width:1239px){.marca-signature{--l:29vw}.marca-signature img{width:22vw}}
 

@@ -14,7 +14,7 @@ $$('.pr-visor[data-visor]').forEach(function(caja,orden){
   var esc=null,obra=null,hora=$('.pr-hora input',caja),turno=0;
   function reloj(){var m=Math.round(hora.value*60);$('.pr-hora output',caja).textContent=(m/60|0)+':'+('0'+m%60).slice(-2)}
   if(hora){reloj();hora.addEventListener('input',function(){reloj();if(esc)esc.hora(+hora.value)})}
-  function escena(id){return obra||(obra=new Promise(function(ok,no){var s=document.createElement('script');s.src=B+'vendor/'+id+'3d.min.js';s.onload=function(){(id==='signature'?Signature3D:Paulsen3D).crear($('.pr-escena',caja)).then(function(m){esc=caja.escena=m;m.hora(+hora.value);ok(m)}).catch(no)};s.onerror=no;document.head.appendChild(s)}))}
+  function escena(id){return obra||(obra=new Promise(function(ok,no){var s=document.createElement('script');s.src=B+'vendor/'+id+'3d.min.js';s.onload=function(){({signature:window.Signature3D,paulsen:window.Paulsen3D,brio:window.Brio3D})[id].crear($('.pr-escena',caja)).then(function(m){esc=caja.escena=m;if(hora)m.hora(+hora.value);ok(m)}).catch(no)};s.onerror=no;document.head.appendChild(s)}))}
   function pon(b){var mio=++turno;elige(bs,b);if(nota)nota.textContent=b.dataset.nota||'';esp.textContent='Cargando…';
     var o=JSON.parse(b.dataset.op);caja.classList.toggle('en-obra',!!o.obra);caja.classList.toggle('sin-escena',!o.obra);
     if(o.obra){if(!esc)caja.classList.remove('listo');escena(o.obra).then(function(m){if(mio!==turno)return;if(o.v)m.vista(o.v);caja.classList.add('listo')}).catch(falla);return}
@@ -23,7 +23,7 @@ $$('.pr-visor[data-visor]').forEach(function(caja,orden){
   var ya=false;function arma(){if(ya)return;ya=true;
     motor().then(function(){
       bs.forEach(function(b){b.addEventListener('click',function(){pon(b)})});
-      $$('.pr-ctrl button',caja).forEach(function(b){b.addEventListener('click',function(){(caja.classList.contains('en-obra')?esc:v).acerca(+b.dataset.z)})});
+      $$('.pr-ctrl button',caja).forEach(function(b){b.addEventListener('click',function(){var q=caja.classList.contains('en-obra')?esc:v;if(q)q.acerca(+b.dataset.z)})});
       pon(bs.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0]||bs[0])}).catch(falla)}
   new IntersectionObserver(function(e,ob){if(e[0].isIntersecting){ob.disconnect();arma()}},{rootMargin:'100% 0px'}).observe(caja);
   /* en computadora se prepara al abrir, para que no se note al llegar */
