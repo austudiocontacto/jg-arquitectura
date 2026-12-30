@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Paulsen | JG Arquitectura</title>
+<meta name="description" content="Casa Paulsen, una casa de 1900 y un edificio nuevo en la colonia Americana, diseño de JG Arquitectura.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/estilo.css">
+<link rel="stylesheet" href="../css/proyecto.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mov')</script>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al proyecto</a>
+<header class="cab">
+  <a href="../index.html" class="cab-logo"><img src="../img/logo-horizontal-blanco.svg" alt="JG Arquitectura, inicio" width="160" height="21"></a>
+  <button class="cab-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="#planos">Planos</a><a href="#historia">Historia</a><a href="#modelo">3D</a><a href="#departamentos">Departamentos</a><a href="#vista360">Recorrido 360</a><a href="#galeria">Galería</a><a href="../index.html#obra">Toda la obra</a><a href="../index.html#contacto" class="nav-cta">Contacto</a></nav>
+</header>
+<main id="contenido">
+<section class="pr-portada" id="inicio" style="--foco:50% 50%">
+  <div class="fija"><div class="pr-foto"><img class="gris" src="../img/paulsen-fachada.webp" alt="" width="2400" height="1340"><img class="color" src="../img/paulsen-fachada.webp" alt="Casa Paulsen desde la esquina, render" width="2400" height="1340"></div>
+    <div class="pr-titulo"><h1>Casa Paulsen</h1><p>Una casa de 1900 que vuelve a ser hogar.</p></div></div>
+</section>
+<section class="pr-ficha">
+  <div class="pr-idea"><h2>Lo nuevo se quedó atrás, a propósito.</h2><p class="lectura">En 1900, el ingeniero Ernesto Fuchs levantó este chalet para la familia Paulsen. Después fue escuela e instituto de inglés.</p><p class="lectura">El proyecto conserva los arcos hacia la calle y pone un edificio nuevo, más oscuro y callado, alrededor de un patio.</p></div>
+  <div><dl><div><dt>Lugar</dt><dd>Av. Enrique Díaz de León, colonia Americana, Guadalajara</dd></div><div><dt>Programa</dt><dd>78 departamentos en 4 niveles</dd></div><div><dt>Superficies</dt><dd>De 36.88 a 97.72 m²</dd></div><div><dt>Edificio original</dt><dd>1900, Ernesto Fuchs</dd></div><div><dt>Papel de JG</dt><dd>Diseño arquitectónico</dd></div><div><dt>Desarrolla</dt><dd>Modern House Developers</dd></div></dl></div>
+</section>
+<section class="pr-corte pr-ancho" id="planos">
+  <div class="fija">
+    <img class="pr-linea pr-l1" src="../img/casa-paulsen/alzado.webp" alt="Fachada de Casa Paulsen en línea, trazada del modelo 3D" loading="lazy" decoding="async" width="2214" height="915">
+    <div class="pr-corte-foto pr-vive" style="--foco:50% 50%"><img src="../img/casa-paulsen/patio-1.webp" alt="El patio de Casa Paulsen al anochecer, render" loading="lazy" decoding="async" width="2400" height="1340"></div>
+    <div class="pr-corte-foto pr-vera"><img src="../img/casa-paulsen/fachada.webp" alt="Casa Paulsen terminada, render" loading="lazy" decoding="async" width="2400" height="1360"></div>
+    <div class="pr-corte-t"><h2>Así se dibuja</h2><p>La casa de 1900 de frente, trazada del modelo 3D.</p></div>
+    <div class="pr-corte-t"><h2>Así se vive</h2><p>El patio al anochecer, entre la casa y el edificio nuevo. Render.</p></div>
+    <div class="pr-corte-t"><h2>Así se verá</h2><p>Render de la fachada.</p></div>
+  </div>
+</section>
+<section id="historia">
+  <div class="pr-cab"><h2>Más de 120 años entre una y otra.</h2><p>Arrastra la línea para pasar de 1900 a hoy. Son recreaciones 3D.</p></div>
+  <div class="pr-antes"><img src="../img/casa-paulsen/antes.webp" alt="Recreación de la casa en 1900, con su torreón" loading="lazy" decoding="async" width="2400" height="1001"><img class="hoy" src="../img/casa-paulsen/hoy.webp" alt="Recreación de la casa con el edificio nuevo detrás" loading="lazy" decoding="async" width="2400" height="1001"><input type="range" min="0" max="100" value="52" aria-label="Comparar 1900 y hoy"><i></i><b>1900</b><b>Hoy</b></div>
+</section>
+<section id="modelo">
+  <div class="pr-cab"><h2>La casa, el patio y el edificio.</h2><p>Gíralo y mueve la hora para verlo de día o con las luces encendidas.</p></div>
+  <div class="pr-visor units" data-visor><canvas class="pr-lienzo" tabindex="0" role="application" aria-label="Modelo 3D de Casa Paulsen. Gira con las flechas y acerca con más y menos."></canvas><canvas class="pr-escena" tabindex="0" role="application" aria-label="Modelo 3D de Casa Paulsen. Gira con las flechas y acerca con más y menos."></canvas><p class="pr-espera" role="status">Cargando…</p><p class="pr-nota">La casa de 1900 al frente.</p>
+    <div class="pest" role="group" aria-label="Elegir vista"><button type="button" aria-pressed="true" data-op="{&quot;obra&quot;: &quot;paulsen&quot;, &quot;v&quot;: &quot;frente&quot;}" data-nota="La casa de 1900 al frente.">Desde la esquina</button><button type="button" aria-pressed="false" data-op="{&quot;obra&quot;: &quot;paulsen&quot;, &quot;v&quot;: &quot;patio&quot;}" data-nota="El patio, entre la casa y el edificio.">El patio</button><button type="button" aria-pressed="false" data-op="{&quot;obra&quot;: &quot;paulsen&quot;, &quot;v&quot;: &quot;atras&quot;}" data-nota="El edificio nuevo, visto por detrás.">Por atrás</button></div><div class="pr-ctrl"><button type="button" data-z="1.18" aria-label="Alejar">−</button><button type="button" data-z=".85" aria-label="Acercar">+</button></div><label class="pr-hora"><span>Hora <output></output></span><input type="range" min="6.5" max="20.5" step="0.05" value="18.7"></label></div>
+</section>
+<section class="pr-deptos" id="departamentos">
+  <div class="pr-cab"><h2>Cuatro maneras de vivirla.</h2><p>Cada modelo tiene varias versiones según su lugar en el edificio.</p></div>
+  <div class="pest" role="group" aria-label="Elegir departamento"><button type="button" aria-pressed="true">Francesa</button><button type="button" aria-pressed="false">Aranzazú</button><button type="button" aria-pressed="false">Tolsá</button><button type="button" aria-pressed="false">Americana</button></div>
+  <div class="pr-tipo"><div class="pr-planos"><img src="../img/casa-paulsen/plano-francesa.webp" alt="Planta del modelo Francesa" loading="lazy" decoding="async" width="465" height="936"><img src="../img/casa-paulsen/interior-1.webp" alt="Interior de un departamento de una recámara, render" loading="lazy" decoding="async" width="1600" height="893"></div>
+    <div class="pr-datos"><p class="grande">Una recámara en un solo nivel.</p><dl><div><dt>Superficie</dt><dd>De 37.32 a 57.61 m²</dd></div><div><dt>Distribución</dt><dd>1 recámara</dd></div></dl></div></div>
+  <div class="pr-tipo" hidden><div class="pr-planos"><img src="../img/casa-paulsen/plano-aranzazu.webp" alt="Plantas baja y alta del modelo Aranzazú" loading="lazy" decoding="async" width="758" height="704"></div>
+    <div class="pr-datos"><p class="grande">La recámara sube a un tapanco.</p><dl><div><dt>Superficie</dt><dd>De 46.26 a 97.72 m²</dd></div><div><dt>Distribución</dt><dd>1 recámara y tapanco</dd></div></dl></div></div>
+  <div class="pr-tipo" hidden><div class="pr-planos"><img src="../img/casa-paulsen/plano-tolsa.webp" alt="Plantas baja y alta del modelo Tolsá" loading="lazy" decoding="async" width="789" height="705"></div>
+    <div class="pr-datos"><p class="grande">Dos recámaras, una en cada nivel.</p><dl><div><dt>Superficie</dt><dd>De 53.42 a 95.35 m²</dd></div><div><dt>Distribución</dt><dd>2 recámaras y tapanco</dd></div></dl></div></div>
+  <div class="pr-tipo" hidden><div class="pr-planos"><img src="../img/casa-paulsen/plano-americana.webp" alt="Planta del modelo Americana" loading="lazy" decoding="async" width="369" height="1008"><img src="../img/casa-paulsen/interior-23.webp" alt="Interior de un departamento, render" loading="lazy" decoding="async" width="1600" height="1187"></div>
+    <div class="pr-datos"><p class="grande">Dos recámaras de lado a lado.</p><dl><div><dt>Superficie</dt><dd>De 64.62 a 91.90 m²</dd></div><div><dt>Distribución</dt><dd>2 recámaras</dd></div></dl></div></div>
+</section>
+<section id="vista360">
+  <div class="pr-cab"><h2>Diez departamentos en 360.</h2><p>Elige uno y mira alrededor. Necesita internet.</p></div>
+  <div class="pr-marco" data-src="https://panoraven.com/es/embed/gA9xqMzzzs"><img src="../img/casa-paulsen/interior-19.webp" alt="Interior de Casa Paulsen, render" loading="lazy" decoding="async" width="1600" height="1200"><button type="button" class="boton">Entrar al recorrido</button></div>
+  <div class="pest pr-bajo" role="group" aria-label="Elegir departamento"><button type="button" data-src="https://panoraven.com/es/embed/gA9xqMzzzs" aria-pressed="true">Tipo 1</button><button type="button" data-src="https://panoraven.com/es/embed/h1R02ZYuNI" aria-pressed="false">Tipo 2B</button><button type="button" data-src="https://panoraven.com/es/embed/Kl9Zr4uQ2U" aria-pressed="false">Tipo 3B</button><button type="button" data-src="https://panoraven.com/es/embed/Jnw9YfnT8e" aria-pressed="false">Tipo 4B</button><button type="button" data-src="https://panoraven.com/es/embed/B28S0TMtCF" aria-pressed="false">Tipo 5</button><button type="button" data-src="https://panoraven.com/es/embed/Sbyp0bw8Tc" aria-pressed="false">Tipo 6B</button><button type="button" data-src="https://panoraven.com/es/embed/uF9wuaZkB9" aria-pressed="false">Tipo 7B</button><button type="button" data-src="https://panoraven.com/es/embed/uF9wuaZkB9?scene=1995398" aria-pressed="false">Tipo 8</button><button type="button" data-src="https://panoraven.com/es/embed/uF9wuaZkB9?scene=1995399" aria-pressed="false">Tipo 9</button><button type="button" data-src="https://panoraven.com/es/embed/uF9wuaZkB9?scene=1995400" aria-pressed="false">Tipo 10</button></div>
+</section>
+<section class="pr-galeria" id="galeria">
+  <div class="pr-cab"><h2>Galería</h2></div>
+  <div class="pest" role="group" aria-label="Filtrar galería"><button type="button" data-g="" aria-pressed="true">Todo</button><button type="button" data-g="p" aria-pressed="false">La casa y el patio</button><button type="button" data-g="a" aria-pressed="false">Amenidades</button><button type="button" data-g="d" aria-pressed="false">Departamentos</button><button type="button" data-g="c" aria-pressed="false">Desde el aire</button></div>
+  <div class="pr-muro">
+<button type="button" data-g="p" data-src="../img/casa-paulsen/fachada.webp"><img src="../img/casa-paulsen/fachada-m.webp" alt="La fachada blanca, render" loading="lazy" decoding="async" width="900" height="510"></button>
+<button type="button" data-g="p" data-src="../img/casa-paulsen/patio-1.webp"><img src="../img/casa-paulsen/patio-1-m.webp" alt="El patio al anochecer, render" loading="lazy" decoding="async" width="900" height="502"></button>
+<button type="button" data-g="p" data-src="../img/casa-paulsen/patio-2.webp"><img src="../img/casa-paulsen/patio-2-m.webp" alt="El patio desde los arcos, render" loading="lazy" decoding="async" width="900" height="502"></button>
+<button type="button" data-g="p" data-src="../img/casa-paulsen/patio-3.webp"><img src="../img/casa-paulsen/patio-3-m.webp" alt="El fogón, render" loading="lazy" decoding="async" width="900" height="672"></button>
+<button type="button" data-g="p" data-src="../img/casa-paulsen/patio-tarde.webp"><img src="../img/casa-paulsen/patio-tarde-m.webp" alt="La alberca con sol de tarde, render" loading="lazy" decoding="async" width="900" height="494"></button>
+<button type="button" data-g="p" data-src="../img/casa-paulsen/patio-mesas.webp"><img src="../img/casa-paulsen/patio-mesas-m.webp" alt="Mesas bajo los árboles, render" loading="lazy" decoding="async" width="900" height="660"></button>
+<button type="button" data-g="a" data-src="../img/casa-paulsen/lobby-1.webp"><img src="../img/casa-paulsen/lobby-1-m.webp" alt="El lobby, render" loading="lazy" decoding="async" width="900" height="396"></button>
+<button type="button" data-g="a" data-src="../img/casa-paulsen/lobby-2.webp"><img src="../img/casa-paulsen/lobby-2-m.webp" alt="La sala del lobby, render" loading="lazy" decoding="async" width="900" height="576"></button>
+<button type="button" data-g="a" data-src="../img/casa-paulsen/cafeteria.webp"><img src="../img/casa-paulsen/cafeteria-m.webp" alt="Cafetería, render" loading="lazy" decoding="async" width="900" height="536"></button>
+<button type="button" data-g="a" data-src="../img/casa-paulsen/galeria.webp"><img src="../img/casa-paulsen/galeria-m.webp" alt="Galería de arte, render" loading="lazy" decoding="async" width="900" height="435"></button>
+<button type="button" data-g="a" data-src="../img/casa-paulsen/restaurante.webp"><img src="../img/casa-paulsen/restaurante-m.webp" alt="Restaurante, render" loading="lazy" decoding="async" width="900" height="544"></button>
+<button type="button" data-g="a" data-src="../img/casa-paulsen/terraza.webp"><img src="../img/casa-paulsen/terraza-m.webp" alt="Terraza, render" loading="lazy" decoding="async" width="900" height="428"></button>
+<button type="button" data-g="a" data-src="../img/casa-paulsen/gimnasio.webp"><img src="../img/casa-paulsen/gimnasio-m.webp" alt="Gimnasio, render" loading="lazy" decoding="async" width="900" height="534"></button>
+<button type="button" data-g="d" data-src="../img/casa-paulsen/interior-17.webp"><img src="../img/casa-paulsen/interior-17-m.webp" alt="Sala y cocina, render" loading="lazy" decoding="async" width="900" height="675"></button>
+<button type="button" data-g="d" data-src="../img/casa-paulsen/interior-7.webp"><img src="../img/casa-paulsen/interior-7-m.webp" alt="Doble altura, render" loading="lazy" decoding="async" width="886" height="1100"></button>
+<button type="button" data-g="d" data-src="../img/casa-paulsen/interior-19.webp"><img src="../img/casa-paulsen/interior-19-m.webp" alt="Con tapanco, render" loading="lazy" decoding="async" width="900" height="675"></button>
+<button type="button" data-g="d" data-src="../img/casa-paulsen/interior-4.webp"><img src="../img/casa-paulsen/interior-4-m.webp" alt="Escalera de caracol, render" loading="lazy" decoding="async" width="900" height="672"></button>
+<button type="button" data-g="d" data-src="../img/casa-paulsen/interior-1.webp"><img src="../img/casa-paulsen/interior-1-m.webp" alt="Un solo nivel, render" loading="lazy" decoding="async" width="900" height="502"></button>
+<button type="button" data-g="c" data-src="../img/casa-paulsen/aerea-1.webp"><img src="../img/casa-paulsen/aerea-1-m.webp" alt="La casa en su manzana, fotomontaje" loading="lazy" decoding="async" width="900" height="506"></button>
+<button type="button" data-g="c" data-src="../img/casa-paulsen/aerea-2.webp"><img src="../img/casa-paulsen/aerea-2-m.webp" alt="El patio entre los techos, fotomontaje" loading="lazy" decoding="async" width="900" height="506"></button>
+<button type="button" data-g="c" data-src="../img/casa-paulsen/aerea-3.webp"><img src="../img/casa-paulsen/aerea-3-m.webp" alt="El edificio nuevo y el Expiatorio, fotomontaje" loading="lazy" decoding="async" width="900" height="510"></button>
+<button type="button" data-g="c" data-src="../img/casa-paulsen/aerea-4.webp"><img src="../img/casa-paulsen/aerea-4-m.webp" alt="La Americana al atardecer, fotomontaje" loading="lazy" decoding="async" width="900" height="510"></button>
+  </div>
+</section>
+<section class="pr-entra"><h2>Camina el lobby, el patio y las amenidades.</h2><p>La página del desarrollo cuenta la historia de la casa y deja caminar por dentro sus espacios y los 78 departamentos.</p><a class="boton" href="https://austudiocontacto.github.io/casa-paulsen/" target="_blank" rel="noopener">Abrir la página de Casa Paulsen</a></section>
+<a class="pr-sig" href="torre-brio.html"><div class="pr-foto" style="--foco:50% 42%"><img class="gris" src="../img/torre-brio/aerea.webp" alt="" loading="lazy" decoding="async" width="1346" height="1700"><img class="color" src="../img/torre-brio/aerea.webp" alt="" loading="lazy" decoding="async" width="1346" height="1700"></div><span>Siguiente proyecto<strong>Torre Brio</strong></span></a>
+</main>
+<footer>
+  <img src="../img/logo-horizontal-negro.svg" alt="JG Arquitectura" width="300" height="40">
+  <p>JG Arquitectura, Guadalajara. Los renders son imágenes ilustrativas.</p>
+  <a href="../index.html#contacto">Platiquemos tu proyecto</a>
+</footer>
+<dialog class="pr-luz" aria-label="Imagen ampliada"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""><div><p></p><span><button type="button" data-d="-1">Anterior</button><button type="button" data-d="1">Siguiente</button><button type="button">Cerrar</button></span></div></dialog>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="../js/base.js"></script>
+<script src="../js/proyecto.js"></script>
+</body>
+</html>

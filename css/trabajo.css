@@ -1,0 +1,53 @@
+/* así trabajamos: una línea que avanza y que también es el suelo del edificio */
+.trabajo{--suelo:clamp(118px,17vh,150px);background:var(--obsidiana)}
+.mov .trabajo .fija{position:relative}
+.tr-flechas{position:absolute;z-index:6;left:var(--m);bottom:calc(var(--suelo) + clamp(28px,5vh,48px));display:flex;gap:10px}
+.tr-flechas .flecha{color:var(--blanco);border-color:#6b7174}
+.tr-flechas .flecha[data-p="1"]{background:var(--hueso);border-color:var(--hueso);color:var(--obsidiana)}
+.tr-flechas .flecha[aria-disabled=true]{background:none;border-color:#33383a;color:#5c6265;cursor:default}
+.tr-cab{position:absolute;z-index:4;left:var(--m);top:104px;font-size:clamp(22px,1.9vw,30px);letter-spacing:-.02em}
+.tr-paso{position:absolute;inset:0}
+.tr-vista{position:absolute;right:var(--m);top:96px;bottom:var(--suelo);width:55vw;overflow:hidden}
+.tr-vista>*{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.tr-foto{overflow:hidden}
+.tr-foto img{width:100%;height:100%;object-fit:cover}
+.tr-pie>img{position:absolute;left:0;right:0;margin:0 auto;max-width:none;width:auto}
+/* el alzado se corta justo en su línea de tierra */
+.tr-dibujo img{height:119.8%;top:0}
+.tr-edificio img{height:100%;bottom:-1.5%}
+.tr-depa img{position:absolute;inset:0;margin:auto;height:92%;width:auto;max-width:100%;object-fit:contain}
+.tr-texto{position:absolute;left:var(--m);bottom:calc(var(--suelo) + 56px + clamp(56px,10vh,96px));width:min(32vw,480px);display:grid;gap:18px;justify-items:start}
+.tr-texto h3{font-size:clamp(38px,4.5vw,76px);letter-spacing:-.045em}
+.tr-texto p{font-size:18px;color:var(--blanco);max-width:32ch}
+.tr-linea{position:absolute;z-index:5;left:0;right:0;bottom:0;height:var(--suelo)}
+.tr-linea::before,.tr-linea i{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#33383a}
+.tr-linea i{background:var(--hueso);transform-origin:0 50%}
+.tr-linea ol{list-style:none;position:absolute;left:var(--m);right:0;top:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.tr-linea button{position:relative;width:100%;min-height:64px;padding:26px 12px 10px 0;background:none;border:0;text-align:left;color:#a3a7aa;font:500 17px/1.25 Montserrat,sans-serif;cursor:pointer;transition:color .2s}
+.tr-linea button::before{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;background:#33383a;transition:background .2s}
+.tr-linea button.hecho::before{background:var(--hueso)}
+.tr-linea button[aria-current=step]{color:var(--blanco)}
+@media(hover:hover){.tr-linea button:hover{color:var(--blanco)}}
+.mov .tr-vista>*,.mov .tr-foto img,.mov .tr-depa img{will-change:transform}
+.mov .tr-paso+.tr-paso .tr-texto{opacity:0;visibility:hidden}
+
+@media(max-width:899px){
+  .tr-flechas{bottom:28px}
+  .trabajo{--suelo:38%}
+  .tr-cab{top:80px;font-size:20px}
+  .tr-vista{left:var(--m);width:auto;top:122px}
+  .tr-texto{bottom:auto;top:calc(62% + 40px);width:auto;right:var(--m);gap:10px}
+  .tr-texto h3{font-size:clamp(32px,9.4vw,48px)}
+  .tr-texto p{font-size:16px;max-width:none}
+  .tr-linea{height:auto;top:62%}
+  .tr-linea button{min-height:44px;padding:0}
+  .tr-linea span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* sin animaciones: los cinco pasos uno debajo del otro */
+html:not(.mov) .trabajo .fija{height:auto;overflow:visible;padding:var(--aire) var(--m);display:grid;gap:72px}
+html:not(.mov) .tr-cab,html:not(.mov) .tr-paso,html:not(.mov) .tr-vista,html:not(.mov) .tr-texto{position:static;width:auto}
+html:not(.mov) .tr-paso{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;align-items:end;border-bottom:2px solid var(--hueso)}
+html:not(.mov) .tr-texto{padding-bottom:32px}
+html:not(.mov) .tr-vista{position:relative;inset:auto;height:64vh}
+html:not(.mov) .tr-flechas,html:not(.mov) .tr-linea,html:not(.mov) .tr-planta{display:none}

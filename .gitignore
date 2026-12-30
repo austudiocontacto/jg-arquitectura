@@ -1,0 +1,16 @@
+# pruebas y versiones anteriores: no van en la demo
+.claude/
+index-anterior.html
+opciones.html
+opciones-3d.html
+css/carrusel.css
+css/cristales.css
+css/opciones-3d.css
+js/app-anterior.js
+js/carrusel.js
+js/cristales.js
+js/opciones-3d.js
+img/giro/
+img/giro3d/
+modelos/casa-paulsen.js
+modelos/signature-torre.js
