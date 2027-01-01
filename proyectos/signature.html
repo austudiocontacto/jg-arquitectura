@@ -20,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0B0C">
 <link rel="icon" href="../img/favicon.svg">
+<link rel="preload" href="../fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/estilo.css">
 <link rel="stylesheet" href="../css/proyecto.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mov')</script>
@@ -33,7 +34,7 @@
 </header>
 <main id="contenido">
 <section class="pr-portada" id="inicio" style="--foco:50% 34%">
-  <div class="fija"><div class="pr-foto"><img class="gris" src="../img/signature/torre-4.webp" alt="" width="1342" height="1600"><img class="color" src="../img/signature/torre-4.webp" alt="Signature visto desde la calle al atardecer, render" width="1342" height="1600"></div>
+  <div class="fija"><div class="pr-foto"><img class="gris" fetchpriority="high" src="../img/signature/torre-4.webp" alt="" width="1342" height="1600"><img class="color" src="../img/signature/torre-4.webp" alt="Signature visto desde la calle al atardecer, render" width="1342" height="1600"></div>
     <div class="pr-titulo"><h1>Signature</h1><p>Torre de 51 departamentos en Guadalajara.</p></div></div>
 </section>
 <section class="pr-ficha">
@@ -53,7 +54,7 @@
 <section id="modelo">
   <div class="pr-cab"><h2>Gírala y cambia la hora.</h2><p>La torre sobre su terreno real y tres departamentos por dentro.</p></div>
   <div class="pr-visor units" data-visor><canvas class="pr-lienzo" tabindex="0" role="application" aria-label="Modelo 3D de Signature. Gira con las flechas y acerca con más y menos."></canvas><canvas class="pr-escena" tabindex="0" role="application" aria-label="Modelo 3D de Signature. Gira con las flechas y acerca con más y menos."></canvas><p class="pr-espera" role="status">Cargando…</p><p class="pr-nota">Modelo a escala sobre fotos y video reales del terreno, abril de 2026.</p>
-    <div class="pest" role="group" aria-label="Elegir vista"><button type="button" aria-pressed="true" data-op="{&quot;obra&quot;: &quot;signature&quot;, &quot;v&quot;: &quot;frente&quot;}" data-nota="Modelo a escala sobre fotos y video reales del terreno, abril de 2026.">La torre</button><button type="button" aria-pressed="false" data-op="{&quot;id&quot;: &quot;signature-8A&quot;, &quot;ele&quot;: 0.92, &quot;az&quot;: 0.55, &quot;min&quot;: 0.05, &quot;max&quot;: 1.35, &quot;margen&quot;: 1.06}" data-nota="Una recámara, 64.78 m².">1 recámara</button><button type="button" aria-pressed="false" data-op="{&quot;id&quot;: &quot;signature-7A&quot;, &quot;ele&quot;: 0.92, &quot;az&quot;: 0.55, &quot;min&quot;: 0.05, &quot;max&quot;: 1.35, &quot;margen&quot;: 1.06}" data-nota="Dos recámaras, 93.53 m².">2 recámaras</button><button type="button" aria-pressed="false" data-op="{&quot;id&quot;: &quot;signature-11&quot;, &quot;ele&quot;: 0.92, &quot;az&quot;: 0.55, &quot;min&quot;: 0.05, &quot;max&quot;: 1.35, &quot;margen&quot;: 1.06}" data-nota="Tres recámaras, 153.10 m².">3 recámaras</button></div><div class="pr-ctrl"><button type="button" data-z="1.18" aria-label="Alejar">−</button><button type="button" data-z=".85" aria-label="Acercar">+</button></div><label class="pr-hora"><span>Hora <output></output></span><input type="range" min="6.5" max="20.5" step="0.05" value="19.2"></label></div>
+    <div class="pest" role="group" aria-label="Elegir vista"><button type="button" aria-pressed="true" data-op="{&quot;obra&quot;: &quot;signature&quot;, &quot;v&quot;: &quot;frente&quot;}" data-nota="Modelo a escala sobre fotos y video reales del terreno, abril de 2026.">La torre</button><button type="button" aria-pressed="false" data-op="{&quot;id&quot;: &quot;signature-8A&quot;, &quot;ele&quot;: 0.92, &quot;az&quot;: 0.55, &quot;min&quot;: 0.05, &quot;max&quot;: 1.35, &quot;margen&quot;: 1.06}" data-nota="Una recámara, 64.78 m².">1 recámara</button><button type="button" aria-pressed="false" data-op="{&quot;id&quot;: &quot;signature-7A&quot;, &quot;ele&quot;: 0.92, &quot;az&quot;: 0.55, &quot;min&quot;: 0.05, &quot;max&quot;: 1.35, &quot;margen&quot;: 1.06}" data-nota="Dos recámaras, 93.53 m².">2 recámaras</button><button type="button" aria-pressed="false" data-op="{&quot;id&quot;: &quot;signature-11&quot;, &quot;ele&quot;: 0.92, &quot;az&quot;: 0.55, &quot;min&quot;: 0.05, &quot;max&quot;: 1.35, &quot;margen&quot;: 1.06}" data-nota="Tres recámaras, 153.10 m².">3 recámaras</button></div><div class="pr-ctrl"><button type="button" data-z="1.18" aria-label="Alejar">−</button><button type="button" data-z=".85" aria-label="Acercar">+</button></div><label class="pr-hora"><span>Hora <output></output></span><input type="range" min="6.5" max="20.5" step="0.05" value="19.2" aria-label="Hora del día"></label></div>
 </section>
 <section class="pr-deptos" id="departamentos">
   <div class="pr-cab"><h2>Del plano al cuarto.</h2><p>Mismos muros, dos maneras de verlos.</p></div>
@@ -67,7 +68,7 @@
 </section>
 <section id="recorridos">
   <div class="pr-cab"><h2>Los espacios que se comparten.</h2><p>Videos hechos a partir de los renders.</p></div>
-  <div class="pr-cine"><video src="../video/signature-lobby.mp4" poster="../video/signature-lobby.webp" muted loop playsinline preload="none" aria-label="Lobby"></video><div class="pr-lista" role="group" aria-label="Elegir espacio"><button type="button" data-v="signature-lobby" aria-pressed="true">Lobby</button><button type="button" data-v="signature-alberca" aria-pressed="false">Alberca techada</button><button type="button" data-v="signature-terraza" aria-pressed="false">Terraza</button><button type="button" data-v="signature-fogatero" aria-pressed="false">Fogata</button><button type="button" data-v="signature-gimnasio" aria-pressed="false">Gimnasio</button></div><button type="button" class="boton pr-pausa">Reproducir</button></div>
+  <div class="pr-cine"><video src="../video/signature-lobby.mp4" data-poster="../video/signature-lobby.webp" muted loop playsinline preload="none" aria-label="Lobby"></video><div class="pr-lista" role="group" aria-label="Elegir espacio"><button type="button" data-v="signature-lobby" aria-pressed="true">Lobby</button><button type="button" data-v="signature-alberca" aria-pressed="false">Alberca techada</button><button type="button" data-v="signature-terraza" aria-pressed="false">Terraza</button><button type="button" data-v="signature-fogatero" aria-pressed="false">Fogata</button><button type="button" data-v="signature-gimnasio" aria-pressed="false">Gimnasio</button></div><button type="button" class="boton pr-pausa">Reproducir</button></div>
 </section>
 <section id="vista360">
   <div class="pr-cab"><h2>Párate adentro.</h2><p>Fotografías 360 del recorrido de Signature. Arrastra para mirar alrededor.</p></div>

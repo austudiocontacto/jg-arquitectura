@@ -21,13 +21,14 @@ $$('.pr-visor[data-visor]').forEach(function(caja,orden){
     caja.classList.remove('listo');if(!v){v=Visor3D.crear(caja,B);caja.visor=v}
     (o.pano?v.vista(o):v.modelo(o)).then(function(q){if(q&&mio===turno)caja.classList.add('listo')}).catch(falla)}
   var ya=false;function arma(){if(ya)return;ya=true;
-    motor().then(function(){
+    /* el visor de piezas solo hace falta si algún botón no es la escena completa */
+    (bs.every(function(b){return JSON.parse(b.dataset.op).obra})?Promise.resolve():motor()).then(function(){
       bs.forEach(function(b){b.addEventListener('click',function(){pon(b)})});
       $$('.pr-ctrl button',caja).forEach(function(b){b.addEventListener('click',function(){var q=caja.classList.contains('en-obra')?esc:v;if(q)q.acerca(+b.dataset.z)})});
       pon(bs.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0]||bs[0])}).catch(falla)}
   new IntersectionObserver(function(e,ob){if(e[0].isIntersecting){ob.disconnect();arma()}},{rootMargin:'100% 0px'}).observe(caja);
-  /* en computadora se prepara al abrir, para que no se note al llegar */
-  if(innerWidth>899)addEventListener('load',function(){setTimeout(arma,1500+900*orden)})});
+  /* en computadora se prepara en cuanto la persona empieza a bajar, para que no se note al llegar */
+  if(innerWidth>899)addEventListener('scroll',function(){setTimeout(arma,250+900*orden)},{once:true,passive:true})});
 
 /* ---------- recorrido 360 externo: solo se conecta al pedirlo ---------- */
 $$('.pr-marco[data-src]').forEach(function(m){
@@ -51,7 +52,8 @@ $$('.pr-cine').forEach(function(c){
   function toca(){var q=v.play();if(q)q.catch(function(){})}
   /* en pantallas altas, la versión vertical de la toma */
   function cual(b){return B+'video/'+b.dataset.v+(b.dataset.alta&&innerWidth/innerHeight<.8?'-m':'')}
-  if(bs[0].dataset.alta&&innerWidth/innerHeight<.8){v.poster=cual(bs[0])+'.webp';v.src=cual(bs[0])+'.mp4'}
+  if(bs[0].dataset.alta&&innerWidth/innerHeight<.8){v.dataset.poster=cual(bs[0])+'.webp';v.src=cual(bs[0])+'.mp4'}
+  new IntersectionObserver(function(e,ob){if(e[0].isIntersecting){ob.disconnect();if(!v.poster)v.poster=v.dataset.poster}},{rootMargin:'150% 0px'}).observe(v);
   bs.forEach(function(b){b.addEventListener('click',function(){elige(bs,b);v.poster=cual(b)+'.webp';v.src=cual(b)+'.mp4';v.setAttribute('aria-label',b.textContent);quiere=true;toca()})});
   pa.addEventListener('click',function(){quiere=v.paused;if(v.paused)toca();else v.pause()});
   v.addEventListener('play',rot);v.addEventListener('pause',rot);rot();
