@@ -6,6 +6,7 @@
 .pr-portada .fija::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,11,12,.5),transparent 22%,transparent 46%,rgba(10,11,12,.9))}
 .pr-titulo{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:clamp(28px,6vh,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px}
 .pr-titulo h1{font-size:clamp(54px,11.6vw,196px);letter-spacing:-.055em;line-height:.9;margin-left:-.04em;white-space:nowrap}
+.pr-titulo .largo{font-size:clamp(54px,9.4vw,164px)}
 .pr-titulo p{max-width:26ch;color:#fff;font-size:18px;line-height:1.45}
 
 .pr-ficha{padding:18vh var(--m) 16vh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8vh clamp(40px,8vw,140px)}
@@ -34,7 +35,8 @@ section:has(>.pr-cab){padding:15vh 0}
 .pr-escena{touch-action:pan-y;visibility:hidden}
 .en-obra .pr-escena{visibility:visible}.en-obra .pr-lienzo{visibility:hidden}
 .pr-hora{position:absolute;right:var(--m);bottom:92px;z-index:2;width:min(300px,34vw);padding:12px 16px 8px;background:rgba(10,11,12,.62);color:var(--blanco);font-size:16px;visibility:hidden}
-.en-obra .pr-hora{visibility:visible}
+.en-obra .pr-hora{visibility:visible}.por-dentro .pr-hora{visibility:hidden}
+.pr-planos.ancho{grid-auto-columns:auto;grid-template-columns:minmax(0,5fr) minmax(0,4fr)}
 .pr-hora span{display:flex;justify-content:space-between}.pr-hora output{font-weight:600;font-variant-numeric:tabular-nums}
 .pr-hora input{width:100%;height:32px;accent-color:var(--hueso);cursor:pointer;display:block}
 .pr-visor .pest{position:absolute;left:var(--m);bottom:28px;z-index:2;right:200px}
@@ -134,6 +136,7 @@ html:not(.mov) .pr-ancho .pr-linea{width:100%}
   .mov .pr-portada{height:140vh}
   .pr-titulo{flex-direction:column;align-items:flex-start}
   .pr-titulo h1{font-size:min(15.2vw,92px)}
+  .pr-titulo .largo{white-space:normal}
   .pr-ficha,.pr-tipo{grid-template-columns:minmax(0,1fr)}
   .pr-ficha{padding-top:13vh;padding-bottom:12vh}
   section:has(>.pr-cab){padding:12vh 0}
@@ -141,8 +144,9 @@ html:not(.mov) .pr-ancho .pr-linea{width:100%}
   .pr-visor .pest{right:var(--m);bottom:22px}
   .pr-ctrl{bottom:auto;top:20px}
   .pr-hora{left:var(--m);right:var(--m);width:auto;bottom:142px;padding:8px 14px 2px}
+  .con-muchas .pr-hora{bottom:202px}
   .pr-nota{right:150px}
-  .pr-planos{height:auto;grid-auto-flow:row;gap:28px}
+  .pr-planos,.pr-planos.ancho{height:auto;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:28px}
   .pr-planos img{height:auto;max-height:58vh}
   .pr-nota{margin-left:0}
   .pr-luz div{flex-direction:column;align-items:flex-start;gap:6px}

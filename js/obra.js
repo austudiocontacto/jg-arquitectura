@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var J=window.JG,$=J.$,$$=J.$$,mov=J.mov,G=window.gsap,D=mov?1:0,s=$('.o1');if(!s)return;
-var K=['signature','casa-paulsen','torre-brio'],N=['Signature','Casa Paulsen','Torre Brio'],n=0;
+var K=['signature','casa-paulsen','torre-brio'],N=['Signature','Casa Paulsen','Brio'],n=0;
 var ps=$$('.pieza',s),ns=$$('.marca',s),bs=$$('[data-i]',s),enl=$('.enlace',s);
 function to(e,v){v.duration*=D;v.delay=(v.delay||0)*D;v.overwrite='auto';G.to(e,v)}
 ps.forEach(function(p){var c=$('canvas',p);if(c)J.giro(c,p)});

@@ -17,7 +17,7 @@ $$('.pr-visor[data-visor]').forEach(function(caja,orden){
   function escena(id){return obra||(obra=new Promise(function(ok,no){var s=document.createElement('script');s.src=B+'vendor/'+id+'3d.min.js';s.onload=function(){({signature:window.Signature3D,paulsen:window.Paulsen3D,brio:window.Brio3D})[id].crear($('.pr-escena',caja)).then(function(m){esc=caja.escena=m;if(hora)m.hora(+hora.value);ok(m)}).catch(no)};s.onerror=no;document.head.appendChild(s)}))}
   function pon(b){var mio=++turno;elige(bs,b);if(nota)nota.textContent=b.dataset.nota||'';esp.textContent='Cargando…';
     var o=JSON.parse(b.dataset.op);caja.classList.toggle('en-obra',!!o.obra);caja.classList.toggle('sin-escena',!o.obra);
-    if(o.obra){if(!esc)caja.classList.remove('listo');escena(o.obra).then(function(m){if(mio!==turno)return;if(o.v)m.vista(o.v);caja.classList.add('listo')}).catch(falla);return}
+    if(o.obra){if(!esc)caja.classList.remove('listo');escena(o.obra).then(function(m){if(mio!==turno)return;caja.classList.toggle('por-dentro',/^(d\d|ph)$/.test(o.v||''));var q=o.v&&m.vista(o.v);if(q&&q.then){caja.classList.remove('listo');return q.then(function(){if(mio===turno)caja.classList.add('listo')})}caja.classList.add('listo')}).catch(falla);return}
     caja.classList.remove('listo');if(!v){v=Visor3D.crear(caja,B);caja.visor=v}
     (o.pano?v.vista(o):v.modelo(o)).then(function(q){if(q&&mio===turno)caja.classList.add('listo')}).catch(falla)}
   var ya=false;function arma(){if(ya)return;ya=true;
@@ -49,7 +49,10 @@ $$('.pr-cine').forEach(function(c){
   var v=$('video',c),bs=$$('.pr-lista button',c),pa=$('.pr-pausa',c),quiere=mov,cerca=false;
   function rot(){pa.textContent=v.paused?'Reproducir':'Pausar'}
   function toca(){var q=v.play();if(q)q.catch(function(){})}
-  bs.forEach(function(b){b.addEventListener('click',function(){elige(bs,b);v.poster=B+'video/'+b.dataset.v+'.webp';v.src=B+'video/'+b.dataset.v+'.mp4';v.setAttribute('aria-label',b.textContent);quiere=true;toca()})});
+  /* en pantallas altas, la versión vertical de la toma */
+  function cual(b){return B+'video/'+b.dataset.v+(b.dataset.alta&&innerWidth/innerHeight<.8?'-m':'')}
+  if(bs[0].dataset.alta&&innerWidth/innerHeight<.8){v.poster=cual(bs[0])+'.webp';v.src=cual(bs[0])+'.mp4'}
+  bs.forEach(function(b){b.addEventListener('click',function(){elige(bs,b);v.poster=cual(b)+'.webp';v.src=cual(b)+'.mp4';v.setAttribute('aria-label',b.textContent);quiere=true;toca()})});
   pa.addEventListener('click',function(){quiere=v.paused;if(v.paused)toca();else v.pause()});
   v.addEventListener('play',rot);v.addEventListener('pause',rot);rot();
   new IntersectionObserver(function(e){cerca=e[0].isIntersecting;if(cerca&&quiere)toca();else v.pause()},{threshold:.25}).observe(v)});
